@@ -66,6 +66,7 @@ const toInput = document.getElementById('toInput');
 const downloadBtn = document.getElementById('downloadBtn');
 const randomizeBtn = document.getElementById('randomizeBtn');
 const resetBtn = document.getElementById('resetBtn');
+const uploadInput = document.getElementById('uploadInput');
 
 const state = {
     designIndex: 0,
@@ -220,6 +221,37 @@ function setDownloadState(isLoading) {
     downloadBtn.disabled = isLoading;
     downloadBtn.textContent = isLoading ? 'බාගනිමින්...' : 'කාඩ්පත බාගන්න';
 }
+
+function handleUploadFile(e) {
+    const file = e && e.target && e.target.files && e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        const dataUrl = reader.result;
+        const existing = designOptions.findIndex((o) => o.id === 'custom');
+        if (existing > -1) {
+            designOptions[existing].image = dataUrl;
+            setDesign(existing);
+        } else {
+            const customOption = {
+                id: 'custom',
+                name: 'Custom',
+                label: 'ප්‍රීති වෙසක්',
+                image: dataUrl,
+                accent: '#7b4a2b',
+            };
+            designOptions.unshift(customOption);
+            setDesign(0);
+        }
+
+        renderDesignOptions();
+    };
+
+    reader.readAsDataURL(file);
+}
+
+if (uploadInput) uploadInput.addEventListener('change', handleUploadFile);
 
 function buildDownloadName() {
     const suffix = new Date()

@@ -223,6 +223,32 @@ h1 {
     gap: 14px;
 }
 
+.upload-control {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+.upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.upload-label input {
+    display: none;
+}
+
+.upload-label span {
+    display: inline-block;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, rgba(236, 204, 135, 0.14), rgba(255, 248, 234, 0.04));
+    border: 1px solid rgba(236, 204, 135, 0.18);
+    color: var(--muted);
+    border-radius: 12px;
+}
+
 .design-card,
 .poem-card,
 .preview-actions button {
