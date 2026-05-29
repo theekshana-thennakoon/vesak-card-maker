@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="si">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>වෙසක් සුබපැතුම් පත</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Maname&family=Nunito:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+</head>
+
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1>වෙසක් සුබපැතුම්.</h1>
+                <p class="lede">
+                </p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <img src="img.png" alt="" />
+            </div>
+        </section>
+
+        <section class="workspace">
+            <div class="editor-panel">
+                <div class="step-block" data-step="1">
+                    <div class="step-head">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h2>කාඩ් සැලසුමක් තෝරන්න</h2>
+                            <p>සුබපැතුමේ දෘශ්‍ය ශෛලිය තෝරන්න.</p>
+                        </div>
+                    </div>
+                    <div class="option-grid" id="designOptions"></div>
+                </div>
+
+                <div class="step-block" data-step="2">
+                    <div class="step-head">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h2>කවියක් තෝරන්න</h2>
+                            <p>ඔබේ කාඩ්පතේ පෙන්වන පද තෝරන්න.</p>
+                        </div>
+                    </div>
+                    <div class="option-list" id="poemOptions"></div>
+                </div>
+
+                <div class="step-block" data-step="3">
+                    <div class="step-head">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h2>යවන්නා සහ ලබන්නා එක් කරන්න</h2>
+                            <p>කාඩ්පතට අත්සන වන නම් ඇතුළත් කරන්න.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <label>
+                            <span>විසින්</span>
+                            <input id="fromInput" type="text" placeholder="ඔබේ නම" maxlength="28" />
+                        </label>
+                        <label>
+                            <span>වෙත</span>
+                            <input id="toInput" type="text" placeholder="ලබන්නාගේ නම" maxlength="28" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="preview-panel">
+                <div class="preview-card theme-1" id="previewCard">
+                    <img class="preview-background" id="previewBackground" alt="" aria-hidden="true" />
+                    <div class="preview-top">
+                        <!-- <span class="badge">සුභ වෙසක්</span> -->
+                        <span class="preview-index" id="previewDesignLabel">Radiant Lotus</span>
+                    </div>
+
+                    <div class="preview-art" aria-hidden="true">
+                        <div class="moon"></div>
+                        <div class="lantern lantern-a"></div>
+                        <div class="lantern lantern-b"></div>
+                        <div class="lantern lantern-c"></div>
+                        <div class="lotus"></div>
+                    </div>
+
+                    <h3 id="previewTitle">ඔබේ වෙසක් දිනය සාමයෙන් හා ආලෝකයෙන් පිරේවා.</h3>
+                    <p class="preview-poem" id="previewPoem">කවියක් තෝරා එය මෙහි පෙන්වන්න.</p>
+
+                    <div class="preview-signoff">
+                        <div>
+                            <span>සිට</span>
+                            <strong id="previewFrom">ඔබේ නම</strong>
+                        </div>
+                        <div>
+                            <span>වෙත</span>
+                            <strong id="previewTo">ලබන්නාගේ නම</strong>
+                        </div>
+                    </div>
+
+                    <div class="preview-footer">Developed by තීක්ෂණ තෙන්නකෝන්</div>
+                </div>
+
+                <div class="preview-actions">
+                    <button id="downloadBtn" type="button" class="primary">කාඩ්පත බාගන්න</button>
+                    <button id="randomizeBtn" type="button">සැලසුම මාරු කරන්න</button>
+                    <button id="resetBtn" type="button" class="ghost">නැවත සකසන්න</button>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <template id="designTemplate">
+        <button class="design-card" type="button">
+            <div class="design-swatch"></div>
+            <div class="design-text">
+                <strong></strong>
+                <span></span>
+            </div>
+        </button>
+    </template>
+
+    <template id="poemTemplate">
+        <button class="poem-card" type="button">
+            <strong></strong>
+            <p></p>
+        </button>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
