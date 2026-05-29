@@ -323,7 +323,7 @@ function drawWrappedText(ctx, text, xRight, yTop, maxWidth, lineHeight, maxLines
     return y;
 }
 
-async function renderCardToCanvas() {
+async function renderCardToCanvas(useOverlay = true) {
     const option = designOptions[state.designIndex];
     const poem = poemOptions[state.poemIndex];
     const width = 1260;
@@ -360,18 +360,20 @@ async function renderCardToCanvas() {
         ctx.fillRect(0, 0, width, height);
     }
 
-    const leftOverlay = ctx.createLinearGradient(0, 0, width, 0);
-    leftOverlay.addColorStop(0, 'rgba(250, 236, 217, 0.90)');
-    leftOverlay.addColorStop(0.46, 'rgba(250, 236, 217, 0.70)');
-    leftOverlay.addColorStop(1, 'rgba(250, 236, 217, 0.12)');
-    ctx.fillStyle = leftOverlay;
-    ctx.fillRect(0, 0, width, height);
+    if (useOverlay) {
+        const leftOverlay = ctx.createLinearGradient(0, 0, width, 0);
+        leftOverlay.addColorStop(0, 'rgba(250, 236, 217, 0.90)');
+        leftOverlay.addColorStop(0.46, 'rgba(250, 236, 217, 0.70)');
+        leftOverlay.addColorStop(1, 'rgba(250, 236, 217, 0.12)');
+        ctx.fillStyle = leftOverlay;
+        ctx.fillRect(0, 0, width, height);
 
-    const cornerGlow = ctx.createRadialGradient(width * 0.8, height * 0.15, 0, width * 0.8, height * 0.15, width * 0.46);
-    cornerGlow.addColorStop(0, 'rgba(255, 248, 234, 0.32)');
-    cornerGlow.addColorStop(1, 'rgba(255, 248, 234, 0)');
-    ctx.fillStyle = cornerGlow;
-    ctx.fillRect(0, 0, width, height);
+        const cornerGlow = ctx.createRadialGradient(width * 0.8, height * 0.15, 0, width * 0.8, height * 0.15, width * 0.46);
+        cornerGlow.addColorStop(0, 'rgba(255, 248, 234, 0.32)');
+        cornerGlow.addColorStop(1, 'rgba(255, 248, 234, 0)');
+        ctx.fillStyle = cornerGlow;
+        ctx.fillRect(0, 0, width, height);
+    }
 
     ctx.save();
     ctx.font = '700 30px Nunito, sans-serif';
@@ -386,8 +388,7 @@ async function renderCardToCanvas() {
     roundRect(ctx, 28, 24, badgeWidth, badgeHeight, 22);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#4f2f23';
-    ctx.fillText('සුභ වෙසක්', 28 + badgeWidth / 2, 24 + badgeHeight / 2 + 1);
+    // badge text removed per request
 
     const labelText = option.label;
     const labelWidth = Math.max(160, ctx.measureText(labelText).width + 42);
@@ -457,7 +458,8 @@ async function downloadCard() {
 
     try {
         await document.fonts.ready;
-        const canvas = await renderCardToCanvas();
+        const useOverlayForExport = (designOptions[state.designIndex] && designOptions[state.designIndex].id === 'theme-4');
+        const canvas = await renderCardToCanvas(useOverlayForExport);
 
         const link = document.createElement('a');
         link.download = buildDownloadName();

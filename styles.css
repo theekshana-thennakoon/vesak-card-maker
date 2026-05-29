@@ -391,13 +391,13 @@ input:focus {
     display: block;
 }
 
-.preview-card::before,
+/* .preview-card::before,
 .preview-card::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
-}
+} */
 
 .preview-card::before {
     background: var(--card-bg, linear-gradient(180deg, #18284e, #0c1323));
